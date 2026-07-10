@@ -1,0 +1,38 @@
+<?php
+
+namespace App\Http\Requests\Api\[Version]\[Modules];
+
+use MMAE\ApiResponse\Request\ApiRequest;
+
+
+/**
+ * @OA\Schema(
+ *     schema="Update[Module]Request",
+ *     type="object",
+ *     @OA\Property(property="field", type="string", example="value", description="Field description")
+ * )
+ */
+/*guide for schema: Generate @OA\Property annotations based on field classification:
+    - string fields: type="string"
+    - integer fields: type="integer"
+    - boolean fields: type="boolean"
+    - enum fields: type="string", enum={"value1", "value2"}
+    - date fields: type="string", format="date"
+    - datetime fields: type="string", format="date-time"
+    - relationship fields (e.g. category_id): type="integer", description="Category ID"
+    - For update requests, typically no fields are required (all optional)
+*/
+class Update[Module]Request extends ApiRequest
+{
+    public function authorize(): bool
+    {
+        return true;
+    }
+
+    public function rules(): array
+    {
+        return [
+            /*guide for rules: Generate validation rules based on field classification, use 'sometimes' for optional updates */
+        ];
+    }
+}

@@ -1,0 +1,6 @@
+// [Modules]
+Route::group(['prefix' => '[modules]', 'as' => '[modules].'], static function (): void {
+    Route::livewire('/', 'administration::[modules].index')->name('index')->middleware('permission:[permissionKey]_show');
+    Route::livewire('create', 'administration::[modules].form')->name('create')->middleware('permission:[permissionKey]_create');
+    Route::livewire('{row}/edit', 'administration::[modules].form')->name('edit')->middleware('permission:[permissionKey]_update');
+});

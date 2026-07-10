@@ -1,0 +1,33 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\[Modules];
+
+use App\Actions\ActionResult;
+use App\Actions\Contracts\Action;
+use App\Models\[Module];
+use Throwable;
+
+final class Delete[Module]Action extends Action
+{
+    /**
+     * @return ActionResult<null>
+     *
+     * @throws Throwable
+     */
+    public function execute([Module] $row): ActionResult
+    {
+        return $this->run(function () use ($row): ActionResult {
+            /*guide for dependency guard: if the model hasMany dependents, refuse the delete when any exist, e.g.
+                if ($row->units()->exists()) {
+                    return new ActionResult(errors: [trans('messages.cannot_delete_[module]_units')]);
+                } */
+            /*guide for cleanup: delete stored files (Storage::disk('public')->delete($row->[field])) before deleting */
+
+            $row->delete();
+
+            return new ActionResult;
+        });
+    }
+}

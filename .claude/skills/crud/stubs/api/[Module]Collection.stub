@@ -1,0 +1,11 @@
+<?php
+
+namespace App\Http\Resources\[Version];
+
+use Illuminate\Http\Request;
+use App\Http\Resources\BaseCollection;
+
+class [Module]Collection extends BaseCollection
+{
+    public $collects = [Module]Resource::class;
+}

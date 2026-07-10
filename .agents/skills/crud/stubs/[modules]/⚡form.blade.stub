@@ -1,0 +1,100 @@
+<?php
+
+use App\Actions\[Modules]\Create[Module]Action;
+use App\Actions\[Modules]\Update[Module]Action; // guide: REMOVE for create-only ('edit'/'update' not requested) — the Update action is not generated, so importing it is a fatal error
+use App\Models\[Module];
+use App\Traits\Livewire\InteractWithNotifications;
+/*guide for file uploads: use Illuminate\Http\UploadedFile; */
+use Livewire\Attributes\Layout;
+use Livewire\Attributes\Title;
+use Livewire\Component;
+/*guide for file uploads: use Livewire\WithFileUploads; */
+
+new #[Layout('layouts::administration.auth-layout')]
+#[Title('[Modules]')]
+class extends Component {
+  use InteractWithNotifications;
+  /*guide for file uploads: use WithFileUploads; */
+
+  public ?[Module] $row = null; // guide: REMOVE for create-only — no edit means no bound row
+  public App\Livewire\Forms\Administration\[Module]Form $form;
+  /*guide for file uploads: public ?UploadedFile $[field] = null; */
+
+  public function mount(): void
+  {
+    $this->form->id = $this->row?->id;
+    if ($this->row) {
+      /*guide for properties: copy each editable column, e.g. $this->form->code = $this->row->code; */
+      /*guide for translatable: $this->form->translation['en']['name'] = $this->row->translate('en')->name; (per locale/attr) */
+    }
+  }
+
+  // guide: CREATE-ONLY — drop $update + the $this->row ternaries: save(Create[Module]Action $create), authorize('[permissionKey]_create'), $result = $create->execute($dto);
+  public function save(Create[Module]Action $create, Update[Module]Action $update): void
+  {
+    $this->authorize($this->row ? '[permissionKey]_update' : '[permissionKey]_create');
+
+    $this->form->validate();
+    /*guide for file uploads:
+    $this->validate([
+      '[field]' => [\Illuminate\Validation\Rule::when($this->row, 'nullable', 'required'), 'image', 'max:1024'],
+    ]); */
+    $dto = $this->form->toDto(/*guide for file uploads: $this->[field] */);
+    try {
+      $result = $this->row ? $update->execute($this->row, $dto) : $create->execute($dto);
+      if ($result->hasErrors()) {
+        $this->alertError($result->errors[0]);
+        return;
+      }
+      $this->redirectWithSuccess(route('administration.[modules].index'), trans('messages.saved_successfully'));
+    } catch (Throwable $throwable) {
+      report($throwable);
+      $this->alertError('messages.something_went_wrong');
+    }
+  }
+};
+?>
+
+<x-slot:pageTitle>{{ $this->row ? trans('dashboard.edit') : trans('dashboard.new') }}</x-slot:pageTitle>
+<x-slot:breadcrumbs>
+    <x-breadcrumb-item route="administration.home">@lang('dashboard.home')</x-breadcrumb-item>
+    <x-breadcrumb-separator />
+    <x-breadcrumb-item route="administration.[modules].index">@lang('dashboard.[permissionKey]')</x-breadcrumb-item>
+    <x-breadcrumb-separator />
+    <x-breadcrumb-item>{{ $this->row ? trans('dashboard.edit') : trans('dashboard.new') }}</x-breadcrumb-item>
+</x-slot:breadcrumbs>
+
+<div class="card mb-5 mb-xl-10">
+    <div class="card-header border-0 cursor-pointer">
+        <div class="card-title m-0">
+            <h3 class="fw-bold m-0">@lang('dashboard.general_information')</h3>
+        </div>
+    </div>
+    <div id="kt_account_profile_details" class="collapse show">
+        <form id="kt_account_profile_details_form" class="form" enctype="multipart/form-data">
+            <div class="card-body border-top p-9">
+                {{-- guide for fields: render one row per field by field type (see views-guide.md). Example text field: --}}
+                <div class="row mb-6">
+                    <label class="col-lg-4 col-form-label required fw-semibold fs-6">@lang('dashboard.[first_column]')</label>
+                    <div class="col-lg-8 fv-row">
+                        <input type="text" wire:model="form.[first_column]"
+                               class="form-control form-control-lg form-control-solid"
+                               placeholder="@lang('dashboard.[first_column]')"/>
+                        @error('form.[first_column]')
+                        <div class="fv-plugins-message-container">
+                            <div class="fv-help-block">
+                                <span role="alert" class="text-danger">{{ $message }}</span>
+                            </div>
+                        </div>
+                        @enderror
+                    </div>
+                </div>
+            </div>
+            <div class="card-footer d-flex justify-content-end py-6 px-9">
+                <a wire:navigate href="{{route('administration.[modules].index')}}"
+                   class="btn btn-light btn-active-light-primary me-2">@lang('dashboard.cancel')</a>
+                <x-livewire-submit-btn wire:click="save"/>
+            </div>
+        </form>
+    </div>
+</div>

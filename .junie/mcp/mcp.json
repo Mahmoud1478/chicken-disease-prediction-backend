@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Users\\Mahmoud\\.config\\herd\\bin\\php85\\php.exe",
+            "args": [
+                "D:\\laragon\\www\\Metronic-8-livewire-starter\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}

@@ -1,0 +1,15 @@
+services:
+    app:
+        volumes:
+            # Mount entire application for live code updates
+            - .:/var/www/html
+            # Use development PHP config (enables OPcache file checking)
+            - ./docker/php/php-dev.ini:/usr/local/etc/php/conf.d/custom.ini
+            # Preserve container's vendor directory (avoids overwriting with local)
+            - vendor:/var/www/html/vendor
+            # Preserve container's node_modules
+            - node_modules:/var/www/html/node_modules
+
+volumes:
+    vendor:
+    node_modules:

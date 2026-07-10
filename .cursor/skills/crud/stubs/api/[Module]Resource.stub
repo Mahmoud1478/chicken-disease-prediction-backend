@@ -1,0 +1,19 @@
+<?php
+
+namespace App\Http\Resources\[Version];
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class [Module]Resource extends JsonResource
+{
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            /*guide for fields: Add all fillable fields here, excluding tenant column */
+            'created_at' => $this->created_at?->toISOString(),
+            'updated_at' => $this->updated_at?->toISOString(),
+        ];
+    }
+}

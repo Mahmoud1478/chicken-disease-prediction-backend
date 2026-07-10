@@ -1,0 +1,51 @@
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Docker
+Dockerfile
+docker-compose*.yml
+.docker
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# Dependencies (will be installed during build)
+/vendor
+/node_modules
+
+# Testing
+/tests
+phpunit.xml
+.phpunit.result.cache
+.phpunit.cache
+
+# Development tools
+.env.example
+.env.testing
+.editorconfig
+.styleci.yml
+
+# Laravel specific
+/storage/logs/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/bootstrap/cache/*
+
+# Build artifacts
+*.log
+npm-debug.log*
+
+# Documentation
+README.md
+CHANGELOG.md
+CLAUDE.md
+docs/
+
+# Sail (not needed in production)
+docker/sail

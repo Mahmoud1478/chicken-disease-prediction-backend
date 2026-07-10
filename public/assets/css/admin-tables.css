@@ -1,0 +1,247 @@
+/* =========================================================
+   Modern Elegant Responsive Admin Tables
+   Works in Metronic 8 light & dark themes (data-bs-theme).
+   ========================================================= */
+
+:root {
+    --tbl-radius: 1rem;
+    --tbl-head-bg: var(--bs-gray-100);
+    --tbl-head-color: var(--bs-gray-600);
+    --tbl-row-hover: var(--bs-gray-100);
+    --tbl-border: var(--bs-border-color);
+    --tbl-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.06);
+}
+
+[data-bs-theme="dark"] {
+    --tbl-head-bg: rgba(255, 255, 255, 0.04);
+    --tbl-row-hover: rgba(255, 255, 255, 0.03);
+    --tbl-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Card shell ---------- */
+.card.card-modern {
+    border: 1px solid var(--tbl-border);
+    border-radius: var(--tbl-radius);
+    box-shadow: var(--tbl-shadow);
+    overflow: hidden;
+    transition: box-shadow 0.25s ease;
+}
+
+.card.card-modern:hover {
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.1);
+}
+
+[data-bs-theme="dark"] .card.card-modern:hover {
+    box-shadow: 0 0.75rem 2rem rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Toolbar ---------- */
+.table-toolbar .form-control,
+.table-toolbar .form-select {
+    border-radius: 0.75rem;
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.table-toolbar .form-control:focus,
+.table-toolbar .form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(var(--bs-primary-rgb), 0.15);
+}
+
+/* ---------- Table ---------- */
+.table-modern {
+    --bs-table-bg: transparent;
+    margin-bottom: 0;
+}
+
+.table-modern > thead > tr > th {
+    background: var(--tbl-head-bg);
+    color: var(--tbl-head-color);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--tbl-border);
+    white-space: nowrap;
+}
+
+.table-modern > thead > tr > th:first-child {
+    border-start-start-radius: 0.6rem;
+    border-end-start-radius: 0.6rem;
+}
+
+.table-modern > thead > tr > th:last-child {
+    border-start-end-radius: 0.6rem;
+    border-end-end-radius: 0.6rem;
+}
+
+.table-modern > tbody > tr {
+    transition: background-color 0.18s ease, transform 0.18s ease;
+    border-bottom: 1px dashed var(--tbl-border);
+}
+
+.table-modern > tbody > tr:hover {
+    background-color: var(--tbl-row-hover);
+}
+
+.table-modern > tbody > tr > td {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+    vertical-align: middle;
+}
+
+/* ---------- Status pill select ---------- */
+.status-select {
+    border-radius: 999px !important;
+    font-weight: 600;
+    padding-inline: 1rem;
+    min-width: 120px;
+    transition: transform 0.15s ease;
+}
+
+.status-select:hover {
+    transform: translateY(-1px);
+}
+
+/* ---------- Fade-in rows ---------- */
+@keyframes tblFadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.table-modern > tbody > tr {
+    animation: tblFadeIn 0.35s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .table-modern > tbody > tr,
+    .card.card-modern,
+    .status-select { animation: none; transition: none; }
+}
+
+/* =========================================================
+   Responsive: stack rows into cards on small screens
+   ========================================================= */
+@media (max-width: 767.98px) {
+    .table-modern > thead {
+        display: none;
+    }
+
+    .table-modern,
+    .table-modern > tbody,
+    .table-modern > tbody > tr,
+    .table-modern > tbody > tr > td {
+        display: block;
+        width: 100%;
+    }
+
+    .table-modern > tbody > tr {
+        margin-bottom: 1rem;
+        border: 1px solid var(--tbl-border);
+        border-radius: 0.9rem;
+        padding: 0.5rem 0.25rem;
+        background: var(--bs-card-bg, var(--bs-body-bg));
+        box-shadow: var(--tbl-shadow);
+    }
+
+    .table-modern > tbody > tr > td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        text-align: end;
+        border: none;
+        padding: 0.6rem 1rem;
+    }
+
+    .table-modern > tbody > tr > td::before {
+        content: attr(data-label);
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
+        color: var(--tbl-head-color);
+        text-align: start;
+        flex: 0 0 auto;
+    }
+
+    .table-modern > tbody > tr > td[data-label=""]::before {
+        content: none;
+    }
+
+    .status-select {
+        min-width: 0;
+        width: auto;
+    }
+}
+
+/* =========================================================
+   Arabic (Cairo) font — applied when <html lang="ar">
+   ========================================================= */
+html[lang="ar"],
+html[lang="ar"] body,
+html[lang="ar"] .table-modern,
+html[lang="ar"] .btn,
+html[lang="ar"] .form-control,
+html[lang="ar"] .form-select {
+    font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+html[lang="ar"] {
+    --bs-body-font-family: "Cairo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* =========================================================
+   Global mobile responsiveness for admin pages
+   ========================================================= */
+@media (max-width: 767.98px) {
+    /* Tame Metronic's large fixed paddings on phones */
+    .card-body.p-9,
+    .card-body.px-9,
+    .card-footer.px-9 {
+        padding-left: 1.25rem !important;
+        padding-right: 1.25rem !important;
+    }
+
+    .card-body.p-9 {
+        padding-top: 1.5rem !important;
+        padding-bottom: 1.5rem !important;
+    }
+
+    /* Form rows: label sits above field with a little breathing room */
+    .card-body .row.mb-6 > .col-form-label {
+        margin-bottom: 0.35rem;
+        padding-bottom: 0;
+    }
+
+    /* Card footers: buttons go full-width, stacked, easy to tap */
+    .card-footer.d-flex.justify-content-end {
+        flex-wrap: wrap;
+        gap: 0.75rem !important;
+    }
+
+    .card-footer.d-flex.justify-content-end > .btn,
+    .card-footer.d-flex.justify-content-end > a.btn {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    /* Huge display numbers shrink so widgets never overflow */
+    .fs-2hx {
+        font-size: 1.75rem !important;
+    }
+
+    /* Toolbar heading scales down a touch on small screens */
+    .page-heading.fs-3 {
+        font-size: 1.15rem !important;
+    }
+}
+
+/* Oversized avatar/image inputs stay within narrow columns */
+@media (max-width: 575.98px) {
+    .image-input .image-input-wrapper.w-125px {
+        width: 100px !important;
+        height: 100px !important;
+    }
+}

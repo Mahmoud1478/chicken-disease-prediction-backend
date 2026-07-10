@@ -1,0 +1,37 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Actions\[Modules];
+
+use App\Actions\ActionResult;
+use App\Actions\Contracts\Action;
+use App\DataObjects\[Module]\[Module]Data;
+use App\Models\[Module];
+use Throwable;
+
+final class Update[Module]Action extends Action
+{
+    /**
+     * @return ActionResult<[Module]>
+     *
+     * @throws Throwable
+     */
+    public function execute([Module] $row, [Module]Data $data): ActionResult
+    {
+        return $this->run(function () use ($row, $data): ActionResult {
+            /*guide for properties: assign each non-translatable column from $data, e.g. $row->code = $data->code; */
+            /*guide for translatable: $row->fill($data->translations); */
+            /*guide for file uploads: if ($data->[field] instanceof \Illuminate\Http\UploadedFile) {
+                if ($row->[field]) { \Illuminate\Support\Facades\Storage::disk('public')->delete($row->[field]); }
+                $row->[field] = $data->[field]->store('[modules]', 'public');
+            } */
+
+            $row->save();
+
+            /*guide for relationships: sync related records if needed, e.g. $row->[relationship]()->sync($data->[relationship]); */
+
+            return new ActionResult(data: $row);
+        });
+    }
+}

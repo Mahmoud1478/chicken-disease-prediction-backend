@@ -1,0 +1,42 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Livewire\Forms\Administration;
+
+use App\DataObjects\[Module]\[Module]Data;
+use Illuminate\Validation\Rule;
+use Livewire\Form;
+/*guide for file uploads: if has_file_uploads, add: use Illuminate\Http\UploadedFile; */
+
+class [Module]Form extends Form
+{
+    public ?int $id = null;
+
+    /*guide for translatable: if is_translatable, add a translation array keyed by locale, e.g.
+        public array $translation = [
+            'en' => ['name' => ''],
+            'ar' => ['name' => ''],
+        ]; */
+
+    /*guide for properties: declare one typed property per non-translatable field with a sensible default
+        (string '', int 0, bool true/false, array []). Do NOT include the tenant column or file uploads. */
+
+    public function rules(): array
+    {
+        return [
+            /*guide for translatable: add 'translation.{locale}.{attr}' rules per supported locale */
+            /*guide for properties: one validation rule per field. Use Rule::unique(...)->ignore($this->id) for unique columns. */
+        ];
+    }
+
+    /*guide for file uploads: add the uploaded file as a parameter, e.g. toDto(?UploadedFile $[field] = null) */
+    public function toDto(): [Module]Data
+    {
+        return [Module]Data::from([
+            /*guide for translatable: 'translations' => $this->translation, */
+            /*guide for properties: '[field]' => $this->[field], for each field */
+            /*guide for file uploads: '[field]' => $[field], */
+        ]);
+    }
+}

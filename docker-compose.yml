@@ -1,0 +1,82 @@
+services:
+    app:
+        build:
+            context: .
+            dockerfile: Dockerfile
+        container_name: restaurant-app
+        restart: unless-stopped
+        ports:
+            - "80:80"
+        environment:
+            - APP_ENV=local
+            - APP_DEBUG=true
+            - DB_CONNECTION=mysql
+            - DB_HOST=host.docker.internal
+            - DB_PORT=3306
+            - DB_DATABASE=restaurant
+            - DB_USERNAME=root
+            - DB_PASSWORD=
+        volumes:
+            # Mount entire application for live code updates
+            - .:/var/www/html
+            # Exclude vendor and node_modules (use container's versions)
+            # - /var/www/html/vendor
+            # - /var/www/html/node_modules
+            # Keep storage mounted separately for persistence
+            # - ./storage/app:/var/www/html/storage/app
+            # - ./storage/logs:/var/www/html/storage/logs
+        extra_hosts:
+            - "host.docker.internal:host-gateway"
+            # depends_on:
+            # mysql:
+            #     condition: service_healthy
+            # redis:
+            #     condition: service_healthy
+        networks:
+            - restaurant-network
+    # mysql:
+    #     image: mysql:8.0
+    #     container_name: restaurant-mysql
+    #     restart: unless-stopped
+    #     environment:
+    #         MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-secret}
+    #         MYSQL_DATABASE: ${DB_DATABASE:-restaurant}
+    #         MYSQL_USER: ${DB_USERNAME:-restaurant}
+    #         MYSQL_PASSWORD: ${DB_PASSWORD:-secret}
+    #     volumes:
+    #         - mysql-data:/var/lib/mysql
+    #     ports:
+    #         - "3306:3306"
+    #     healthcheck:
+    #         test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+    #         interval: 10s
+    #         timeout: 5s
+    #         retries: 5
+    #     networks:
+    #         - restaurant-network
+
+    # redis:
+    #     image: redis:alpine
+    #     container_name: restaurant-redis
+    #     restart: unless-stopped
+    #     command: redis-server --appendonly yes
+    #     volumes:
+    #         - redis-data:/data
+    #     ports:
+    #         - "6379:6379"
+    #     healthcheck:
+    #         test: [ "CMD", "redis-cli", "ping" ]
+    #         interval: 10s
+    #         timeout: 5s
+    #         retries: 5
+    #     networks:
+    #         - restaurant-network
+
+volumes:
+    mysql-data:
+    redis-data:
+
+
+networks:
+    restaurant-network:
+        driver: bridge

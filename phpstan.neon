@@ -1,0 +1,38 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app/
+        - lib/
+        - resources/views/admin/
+    # Level 9 is the highest level
+    level: 9
+
+    ignoreErrors:
+        # Livewire 4 single-file components: the top-level `new class extends Component {…};`
+        # is consumed by the Livewire compiler. PHPStan parses the island as plain PHP and
+        # sees a result-less `new` statement. This is a framework pattern, not dead code.
+        -
+            identifier: expr.resultUnused
+            message: '#Expression "new .*class extends .*" on a separate line does not do anything\.#'
+            paths:
+                - resources/views/admin/
+                - lib/API/DOC/resources/views/
+
+    excludePaths:
+        # - ./*/*/FileToBeExcluded.php
+
+    checkOctaneCompatibility: true
+
+    checkModelProperties: true
+
+services:
+    -
+        class: Lib\PHPStan\LivewireComputedPropertiesExtension
+        tags:
+            - phpstan.broker.propertiesClassReflectionExtension
+    -
+        class: Lib\PHPStan\BladeUnimportedClassRule
+        tags:
+            - phpstan.rules.rule

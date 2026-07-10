@@ -1,0 +1,15 @@
+@can('[permissionKey]_show')
+    <div class="menu-item">
+        <a @class(['menu-link', 'active' => Route::currentRouteNamed('administration.[modules].*')]) class="menu-link"
+           href="{{route('administration.[modules].index')}}" wire:navigate>
+            <span class="menu-icon">
+                {{-- guide for icon: pick a suitable Metronic 8 ki-duotone icon for this module, e.g.
+                <i class="ki-duotone ki-element-11 fs-2">
+                    <span class="path1"></span>
+                    <span class="path2"></span>
+                </i> --}}
+            </span>
+            <span class="menu-title">@lang('dashboard.[permissionKey]')</span>
+        </a>
+    </div>
+@endcan

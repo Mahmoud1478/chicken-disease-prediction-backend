@@ -1,0 +1,1 @@
+Route::apiResource('[kebab_modules]', [Module]Controller::class);

@@ -1,0 +1,114 @@
+{
+    "guards": {
+        "administration": {
+            "namespace": "Administration",
+            "component_namespace": "administration",
+            "route_file": "routes/administration.php",
+            "layout": "layouts::administration.auth-layout",
+            "home_route": "administration.home",
+            "base_table_component": "App\\Livewire\\BaseTableComponent",
+            "sidebar_pattern": "resources/views/layouts/administration/_sidebbar*.blade.php",
+            "auth_guard": "employee",
+            "route_middleware_group": ["auth:employee", "logAs:employee"],
+            "tenant_scope": {
+                "enabled": false
+            },
+            "permissions_seeder": "database/seeders/AdministrationPermissionsSeeder.php"
+        },
+        "dashboard": {
+            "namespace": "Dashboard",
+            "component_namespace": "dashboard",
+            "route_file": "routes/web.php",
+            "route_group_note": "Insert inside the existing dashboard group ['prefix'=>'dashboard','as'=>'dashboard.'] under the auth:admin middleware group.",
+            "layout": "layouts.dashboard.auth-layout",
+            "home_route": "dashboard.home",
+            "base_table_component": "App\\Livewire\\BaseTableComponent",
+            "sidebar_pattern": "resources/views/layouts/dashboard/_sidebbar*.blade.php",
+            "auth_guard": "admin",
+            "route_middleware_group": ["auth:admin", "logAs:admin", "subscription.active", "team.context"],
+            "tenant_scope": {
+                "enabled": true,
+                "trait": "App\\Traits\\BelongsToCompany",
+                "column": "company_id",
+                "auth_guard": "admin",
+                "dto_property": "companyId"
+            },
+            "permissions_seeder": "database/seeders/PermissionsSeeder.php"
+        }
+    },
+    "stubs": {
+        "shared": {
+            "dto": ".claude/skills/crud/stubs/[Module]Data.stub",
+            "actions": {
+                "create": ".claude/skills/crud/stubs/actions/[Modules]/Create[Module]Action.stub",
+                "update": ".claude/skills/crud/stubs/actions/[Modules]/Update[Module]Action.stub",
+                "delete": ".claude/skills/crud/stubs/actions/[Modules]/Delete[Module]Action.stub"
+            }
+        },
+        "web": {
+            "form": ".claude/skills/crud/stubs/[Module]Form.stub",
+            "views": {
+                "table": ".claude/skills/crud/stubs/[modules]/⚡table.blade.stub",
+                "form": ".claude/skills/crud/stubs/[modules]/⚡form.blade.stub"
+            },
+            "route": ".claude/skills/crud/stubs/route.stub",
+            "sidebar": ".claude/skills/crud/stubs/sidebar.stub"
+        },
+        "api": {
+            "resource": ".claude/skills/crud/stubs/api/[Module]Resource.stub",
+            "collection": ".claude/skills/crud/stubs/api/[Module]Collection.stub",
+            "controller": ".claude/skills/crud/stubs/api/[Module]Controller.stub",
+            "requests": {
+                "store": ".claude/skills/crud/stubs/api/requests/Store[Module]Request.stub",
+                "update": ".claude/skills/crud/stubs/api/requests/Update[Module]Request.stub"
+            },
+            "route": ".claude/skills/crud/stubs/api/route.stub"
+        }
+    },
+    "output_paths": {
+        "shared": {
+            "dto": "app/DataObjects/[Module]/[Module]Data.php",
+            "actions": {
+                "create": "app/Actions/[Modules]/Create[Module]Action.php",
+                "update": "app/Actions/[Modules]/Update[Module]Action.php",
+                "delete": "app/Actions/[Modules]/Delete[Module]Action.php"
+            },
+            "tests": {
+                "create": "tests/Unit/[Modules]/Create[Module]ActionTest.php",
+                "update": "tests/Unit/[Modules]/Update[Module]ActionTest.php",
+                "delete": "tests/Unit/[Modules]/Delete[Module]ActionTest.php"
+            }
+        },
+        "web": {
+            "form": "app/Livewire/Forms/[Namespace]/[Module]Form.php",
+            "views": "resources/views/[component_namespace]/[InputPath]/"
+        },
+        "api": {
+            "resource": "app/Http/Resources/[Version]/[Module]Resource.php",
+            "collection": "app/Http/Resources/[Version]/[Module]Collection.php",
+            "controller": "app/Http/Controllers/Api/[Version]/[Module]Controller.php",
+            "requests": "app/Http/Requests/Api/[Version]/[Modules]/"
+        }
+    },
+    "actions": {
+        "web": [
+            "index",
+            "create",
+            "edit",
+            "delete"
+        ],
+        "api": [
+            "index",
+            "show",
+            "store",
+            "update",
+            "destroy"
+        ]
+    },
+    "defaults": {
+        "guard": "administration",
+        "mode": "web",
+        "api_version": "V1",
+        "translatable": false
+    }
+}

@@ -1,0 +1,20 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\DataObjects\[Module];
+
+use Spatie\LaravelData\Data;
+/*guide for file uploads: if has_file_uploads, add: use Illuminate\Http\UploadedFile; */
+
+final class [Module]Data extends Data
+{
+    public function __construct(
+        /*guide for translations: if is_translatable, add first with PHPDoc array shape:
+            @param  array<string, array{name: string}>  $translations
+            public array $translations, */
+        /*guide for properties: Generate constructor-promoted properties from the field classification map.
+            Required fields (no default) first, optional fields (with default) last. */
+        /*guide for file uploads: if has_file_uploads, add last: public ?UploadedFile $[field] = null, */
+    ) {}
+}
